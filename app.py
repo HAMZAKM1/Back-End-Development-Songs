@@ -83,6 +83,14 @@ def update_song(song_id):
     return jsonify({"message": "Song updated", "song": updated}), 200
 
 
+@app.route("/song/<song_id>", methods=["DELETE"])
+def delete_song(song_id):
+    result = songs_col.delete_one({"id": str(song_id)})
+    if result.deleted_count == 0:
+        return jsonify({"error": "Song not found"}), 404
+    return jsonify({"message": "Song deleted", "id": str(song_id)}), 200
+
+
 if __name__ == "__main__":
     port = int(os.getenv("PORT", "8080"))
     app.run(host="0.0.0.0", port=port)
