@@ -1,0 +1,2 @@
+$ curl -s -X PUT http://songs-sn-labs-hamsu2314511.labs-prod-openshift-san-a45631dc5778dc6371c67d206ba9ae5c-0000.us-east.containers.appdomain.cloud/song/1 -H "Content-Type: application/json" -d '{"id":"1","title":"Midnight Horizon","artist":"Synthwave Collective","album":"Neon Drive","year":2026}'
+{"message":"Song updated","song":{"album":"Neon Drive","artist":"Synthwave Collective","id":"1","title":"Midnight Horizon","year":2026}}
