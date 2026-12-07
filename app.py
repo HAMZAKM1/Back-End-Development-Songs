@@ -66,6 +66,23 @@ def add_song():
     return jsonify({"message": "Song saved", "song": doc}), 201
 
 
+@app.route("/song/<song_id>", methods=["PUT"])
+def update_song(song_id):
+    payload = request.get_json(silent=True) or {}
+    existing = songs_col.find_one({"id": str(song_id)}, {"_id": 0})
+    if not existing:
+        return jsonify({"error": "Song not found"}), 404
+    updated = {
+        "id": str(song_id),
+        "title": payload.get("title", existing["title"]),
+        "artist": payload.get("artist", existing.get("artist", "Unknown Artist")),
+        "album": payload.get("album", existing.get("album", "Single")),
+        "year": payload.get("year", existing.get("year", 2026)),
+    }
+    songs_col.update_one({"id": str(song_id)}, {"$set": updated})
+    return jsonify({"message": "Song updated", "song": updated}), 200
+
+
 if __name__ == "__main__":
     port = int(os.getenv("PORT", "8080"))
     app.run(host="0.0.0.0", port=port)
