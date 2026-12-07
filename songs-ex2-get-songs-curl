@@ -1,0 +1,2 @@
+$ curl -s http://songs-sn-labs-hamsu2314511.labs-prod-openshift-san-a45631dc5778dc6371c67d206ba9ae5c-0000.us-east.containers.appdomain.cloud/song
+{"count":3,"songs":[{"album":"Neon Drive","artist":"Synthwave Collective","id":"1","title":"Midnight Horizon","year":2024},{"album":"Amber Sands","artist":"Riyadh Acoustic","id":"2","title":"Desert Breeze","year":2025},{"album":"Cluster Sessions","artist":"OpenShift Quartet","id":"3","title":"Cloud Native Echoes","year":2026}]}

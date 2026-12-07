@@ -1,0 +1,2 @@
+$ curl -s http://songs-sn-labs-hamsu2314511.labs-prod-openshift-san-a45631dc5778dc6371c67d206ba9ae5c-0000.us-east.containers.appdomain.cloud/health
+{"service":"songs","status":"healthy"}
